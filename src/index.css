@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+    75% { transform: rotate(-2deg); }
+  }
+
+  .animate-popIn {
+    animation: popIn 0.25s ease-out;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.3s ease-in-out infinite;
+  }
+
+  @keyframes pulseHint {
+    0%, 100% { opacity: 0.05; }
+    50% { opacity: 0.2; }
+  }
+
+  .scroll-hint {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(0,0,0,0.08));
+    animation: pulseHint 1.6s ease-in-out infinite;
+  }
+}
+
+/* Hide scrollbars for custom scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* --- Dark mode support --- */
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #ffffff;
+  --muted: #475569;
+}
+
+.dark {
+  --bg: #0b1220;
+  --text: #e2e8f0;
+  --card: #0f172a;
+  --muted: #94a3b8;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.dark body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-orange-50,
+.dark .bg-orange-100,
+.dark .bg-green-50,
+.dark .bg-blue-50,
+.dark .bg-purple-50,
+.dark .bg-indigo-50,
+.dark .bg-amber-50,
+.dark .bg-emerald-50 { background-color: #0f172a !important; }
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 { color: #e2e8f0 !important; }
+
+.dark .text-slate-600 { color: #cbd5e1 !important; }
+.dark .text-slate-500 { color: var(--muted) !important; }
+
+.dark .border-slate-200,
+.dark .border-slate-100 { border-color: #1f2937 !important; }
+
+.dark .shadow-xl, .dark .shadow-lg, .dark .shadow-sm { box-shadow: 0 10px 30px rgba(0,0,0,0.35) !important; }
+
+.dark .bg-gradient-to-t.from-white,
+.dark .bg-gradient-to-t.from-slate-50,
+.dark .bg-gradient-to-b.from-white,
+.dark .bg-gradient-to-b.from-slate-50 { background-color: var(--card) !important; }
+
+.dark .from-white { --tw-gradient-from: #0f172a !important; }
+.dark .via-white { --tw-gradient-stops: var(--tw-gradient-from), #111827, var(--tw-gradient-to, rgb(17 24 39 / 0)) !important; }
+.dark .to-white { --tw-gradient-to: #0f172a !important; }
